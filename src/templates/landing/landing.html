@@ -148,7 +148,6 @@
           <li>Paiement sécurisé : plus d’arnaque, nous sécurisons votre paiement jusqu’à votre arrivée (sécurité, transparence et confiance)</li>
         </ul>
       </div>
-
       <!-- Colonne Propriétaires -->
       <div class="why-column">
         <h3 class="text-2xl font-semibold mb-8" style="color:#f97316;">Pour les propriétaires</h3>
@@ -161,7 +160,6 @@
           <li>Moins de stress de dernière minute : assistance disponible pour vos clients en première ligne</li>
         </ul>
       </div>
-
     </div>
   </div>
 </section>
@@ -234,145 +232,76 @@
 
   <!-- Formulaire -->
   <!-- Section Inscription -->
-<section id="inscription" class="signup-section" style="background-color:#0b2540;">
-  <div class="container">
-    <h2>Rejoignez dès aujourd’hui notre communauté !</h2>
-    <p class="subtitle">
-      Voyageurs, propriétaires et ambassadeurs : soyez parmi les premiers à profiter d’avantages exclusifs au lancement.
+<!-- Section Inscription -->
+<section id="inscription" class="signup-section" style="background-color:#0b2540; padding:60px 0; color:white;">
+  <div class="container mx-auto flex flex-col items-center justify-center">
+
+    <h2 class="text-center text-3xl mb-4">Rejoignez dès aujourd’hui notre communauté !</h2>
+    <p class="subtitle text-center mb-6">
+      Voyageurs, Ambassadeurs et Propriétaires: soyez parmi les premiers à profiter d’avantages exclusifs au lancement.
     </p>
-    <p class="free">INSCRIPTION GRATUITE</p>
+    <p class="text-center text-lg font-bold mb-10 text-orange-400">INSCRIPTION GRATUITE</p>
 
-    <form method="POST" class="signup-form">
-      {% csrf_token %}
-      <div class="form-group">
-        <label for="name">Nom complet</label>
-        <input type="text" id="name" name="name" required>
+    <!-- Bloc centré -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center justify-center">
+
+      <!-- Formulaire Voyageurs & Ambassadeurs -->
+      <div class="bg-white text-black rounded-xl shadow-lg p-10 mx-auto w-full max-w-md">
+        <h3 class="text-xl font-bold mb-4 text-center">Voyageurs & Ambassadeurs</h3>
+        <form id="signup-form" method="POST" class="signup-form">
+          {% csrf_token %}
+          <div class="form-group mb-4">
+            <label for="name" class="block mb-1">Nom complet</label>
+            <input type="text" id="name" name="name" required class="w-full border rounded px-3 py-2">
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="email" class="block mb-1">Adresse email</label>
+            <input type="email" id="email" name="email" required class="w-full border rounded px-3 py-2">
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="phone" class="block mb-1">Téléphone</label>
+            <input type="tel" id="phone" name="phone" required class="w-full border rounded px-3 py-2">
+          </div>
+
+          <div class="form-group mb-6">
+            <label class="block mb-2">Je suis :</label>
+            <div class="flex gap-4">
+              <label><input type="radio" name="role" value="Voyageur" required> Voyageur</label>
+              <label><input type="radio" name="role" value="Ambassadeur"> Ambassadeur</label>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button type="submit"
+                    class="bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-4 focus:ring-orange-300 text-white font-semibold px-6 py-3 rounded-lg transition">
+              Je m’inscris / Devenir ambassadeur
+            </button>
+          </div>
+        </form>
       </div>
 
-      <div class="form-group">
-        <label for="email">Adresse email</label>
-        <input type="email" id="email" name="email" required>
+      <!-- Bloc Propriétaires -->
+      <div class="bg-orange-500 text-white rounded-xl shadow-lg p-8 flex flex-col items-center justify-center mx-auto w-full max-w-md">
+        <h3 class="text-2xl font-bold mb-4 text-center">Vous êtes Propriétaire ?</h3>
+        <p class="text-center mb-6">Accédez à notre espace dédié et inscrivez votre logement en quelques clics.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeitQ7R9sAa_Yg4z5nFmMyq9plbCYJ5-ZmMZlYL292zYbSAgg/viewform?usp=send_form"
+           target="_blank"
+           class="bg-white text-orange-600 font-semibold px-6 py-4 rounded-lg shadow-lg hover:bg-gray-100 transition transform hover:scale-105">
+           Inscrire mon logement
+        </a>
       </div>
 
-      <div class="form-group">
-        <label for="phone">Téléphone</label>
-        <input type="tel" id="phone" name="phone" required>
-      </div>
-
-      <div class="form-group">
-        <label>Je suis :</label>
-        <div class="radio-group">
-          <label><input type="radio" name="role" value="Voyageur" required> Voyageur</label>
-          <label><input type="radio" name="role" value="Propriétaire"> Propriétaire</label>
-          <label><input type="radio" name="role" value="Ambassadeur"> Ambassadeur</label>
-        </div>
-      </div>
-
-       <div class="text-center">
-    <button type="submit"
-            class="bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-4 focus:ring-orange-300 text-white font-semibold px-6 py-3 rounded-lg transition">
-      Je m’inscris / Devenir ambassadeur
-    </button>
-  </div>
-    </form>
+    </div>
 
     {% if success %}
-      <p class="success-message">🎉 Merci ! Nous vous avons envoyé un email de confirmation. Restez à l’affût — des surprises pour nos premiers inscrits.</p>
+      <p class="success-message mt-6 text-center">🎉 Merci ! Nous vous avons envoyé un email de confirmation. Restez à l’affût — des surprises pour nos premiers inscrits.</p>
     {% endif %}
   </div>
 </section>
 
-<style>
-  /* Section Inscription */
-.signup-section {
-  padding: 80px 20px;
-  /*background: linear-gradient(135deg, #4facfe, #00f2fe);*/
-  color: #fff;
-  text-align: center;
-}
 
-.signup-section h2 {
-  font-size: 2rem;
-  margin-bottom: 15px;
-}
-
-.signup-section .subtitle {
-  font-size: 1.1rem;
-  margin-bottom: 10px;
-}
-
-.signup-section .free {
-  font-weight: bold;
-  font-size: 1.2rem;
-  margin-bottom: 30px;
-}
-
-.signup-form {
-  max-width: 600px;
-  margin: 0 auto;
-  background: #ffffff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  color: #333;
-  text-align: left;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.signup-form input[type="text"],
-.signup-form input[type="email"],
-.signup-form input[type="tel"] {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 1rem;
-}
-
-.radio-group {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.radio-group label {
-  font-weight: normal;
-  cursor: pointer;
-}
-
-.cta-btn {
-  width: 100%;
-  padding: 14px;
-  font-size: 1.1rem;
-  background: #0077b6;
-  border: none;
-  border-radius: 8px;
-  color: white;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.cta-btn:hover {
-  background: #023e8a;
-}
-
-.success-message {
-  margin-top: 20px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  color: #fff;
-}
-
-</style>
 
 <section id="comment-ca-marche" class="py-16 bg-gray-50">
   <div class="container mx-auto px-4">
